@@ -1,0 +1,16 @@
+NLP4J MeCab Korean Dictionary
+
+This project provides Java utilities and example code under the
+Apache License, Version 2.0.
+
+The project template contains no upstream dictionary data. When packaging
+mecab-ko-dic 2.1.1-20180720, preserve the upstream COPYING and AUTHORS
+files alongside the dictionary resources and all copyright notices.
+
+The upstream mecab-ko-dic dictionary is distributed under the Apache License,
+Version 2.0, according to its project documentation. Parts of the lexicon
+and the training corpus originate from the 21st Century Sejong Project.
+The training corpus is not included in this project.
+
+Upstream project: https://bitbucket.org/eunjeon/mecab-ko-dic/
+Upstream release: mecab-ko-dic-2.1.1-20180720

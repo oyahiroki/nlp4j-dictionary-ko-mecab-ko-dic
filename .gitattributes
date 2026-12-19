@@ -1,0 +1,3 @@
+# Preserve upstream dictionary files byte-for-byte (UTF-8 and original
+# line endings). Never allow automatic newline normalization.
+src/main/resources/nlp4j/mecabkodic/2.1.1-20180720/* -text

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.nlp4j</groupId>
+    <artifactId>nlp4j-mecab-ko-dic</artifactId>
+    <version>0.1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>NLP4J MeCab Korean Dictionary</name>
+    <description>Classpath access to MeCab Korean Dictionary (mecab-ko-dic 2.1.1-20180720).</description>
+
+	<parent>
+		<groupId>org.nlp4j</groupId>
+		<artifactId>nlp4j</artifactId>
+		<version>1.4.0.0</version>
+		<relativePath />
+	</parent>
+	
+	<url>https://github.com/oyahiroki/nlp4j-dictionary-ko-mecab-ko-dic</url>
+
+	<scm>
+		<url>https://github.com/oyahiroki/nlp4j-dictionary-ko-mecab-ko-dic</url>
+		<connection>
+			scm:git:https://github.com/oyahiroki/nlp4j-dictionary-ko-mecab-ko-dic.git</connection>
+		<developerConnection>
+			scm:git:git@github.com:oyahiroki/nlp4j-dictionary-ko-mecab-ko-dic.git</developerConnection>
+		<tag>HEAD</tag>
+	</scm>
+	
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+            <comments>Preserve the original dictionary COPYING and AUTHORS when bundling the upstream data.</comments>
+        </license>
+    </licenses>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <junit.version>5.11.4</junit.version>
+        <opennlp.version>3.0.0</opennlp.version>
+        <requireMecabKoDic>false</requireMecabKoDic>
+    </properties>
+
+    <!-- The published utility has no compile/runtime dependencies.
+         JUnit and OpenNLP are used by tests and examples only. -->
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.opennlp</groupId>
+            <artifactId>opennlp-runtime</artifactId>
+            <version>${opennlp.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+                <includes>
+                    <include>META-INF/**</include>
+                    <include>nlp4j/mecabkodic/2.1.1-20180720/*.csv</include>
+                    <include>nlp4j/mecabkodic/2.1.1-20180720/char.def</include>
+                    <include>nlp4j/mecabkodic/2.1.1-20180720/matrix.def</include>
+                    <include>nlp4j/mecabkodic/2.1.1-20180720/unk.def</include>
+                    <include>nlp4j/mecabkodic/2.1.1-20180720/dicrc</include>
+                    <include>nlp4j/mecabkodic/2.1.1-20180720/AUTHORS</include>
+                    <include>nlp4j/mecabkodic/2.1.1-20180720/README</include>
+                    <include>nlp4j/mecabkodic/2.1.1-20180720/COPYING</include>
+                </includes>
+                <excludes>
+                    <exclude>**/.gitkeep</exclude>
+                </excludes>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+                <configuration>
+                    <argLine>-Xmx4g</argLine>
+                    <systemPropertyVariables>
+                        <requireMecabKoDic>${requireMecabKoDic}</requireMecabKoDic>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- Use the release profile to fail tests if actual data is missing. -->
+    <profiles>
+        <profile>
+            <id>with-mecab-ko-dic</id>
+            <properties>
+                <requireMecabKoDic>true</requireMecabKoDic>
+            </properties>
+        </profile>
+    </profiles>
+</project>
