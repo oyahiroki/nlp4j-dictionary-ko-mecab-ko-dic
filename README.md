@@ -35,7 +35,7 @@ The Java API is independent of any morphological analyzer. You only need the Ope
 | Setting | Value |
 |---|---|
 | GitHub repository | nlp4j-dictionary-ko-mecab-ko-dic |
-| Maven artifactId | nlp4j-mecab-ko-dic |
+| Maven artifactId | nlp4j-dictionary-ko-mecab-ko-dic |
 | Library version | 0.1.0.0 |
 | Dictionary version | 2.1.1-20180720 |
 | Java package | nlp4j.dictionary.ko.mecabkodic |
