@@ -15,7 +15,7 @@ Use Java 21. Add the following dependency to your `pom.xml` to get the published
 ```xml
 <dependency>
     <groupId>org.nlp4j</groupId>
-    <artifactId>nlp4j-mecab-ko-dic</artifactId>
+    <artifactId>nlp4j-dictionary-ko-mecab-ko-dic</artifactId>
     <version>0.1.0.0</version>
 </dependency>
 ```
